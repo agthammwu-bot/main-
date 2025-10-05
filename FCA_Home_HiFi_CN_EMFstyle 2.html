@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="modern">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>FCA 咖啡 · 首页（EMF 节奏版）</title>
+<meta name="description" content="用检测与风味数据，让好咖啡被世界看见。FCA 构建智能风味系统，连接产地、实验室与市场。">
+<style>
+:root{
+  --bg:#f7fafc; --ink:#111827; --muted:#6b7280;
+  --brand:#0f62fe; --brand-2:#1647c9; --accent:#111827;
+  --card:#ffffff; --line:#e5e7eb; --soft:#eef3ff;
+  --radius:16px; --shadow:0 10px 30px rgba(15,98,254,.08);
+  --font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--font-sans);}
+a{color:var(--brand);text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:20px 16px}
+.hint{color:var(--muted);font-size:13px}
+header{background:radial-gradient(1200px 420px at 8% -12%,var(--brand),#0a2ea5);color:#fff;box-shadow:var(--shadow)}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-weight:900;letter-spacing:.2px}
+nav{display:flex;gap:10px;align-items:center}
+.nav-item{position:relative}
+.nav-btn{background:#ffffff14;color:#fff;border:1px solid #ffffff3a;border-radius:999px;padding:8px 12px;font-size:14px;cursor:pointer}
+.nav-item:hover .dropdown{display:block}
+.dropdown{display:none;position:absolute;left:0;top:40px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:12px;min-width:280px;box-shadow:var(--shadow);padding:10px}
+.dropdown h4{margin:6px 10px 4px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.dropdown a{display:block;padding:8px 10px;border-radius:8px;color:var(--ink)}
+.dropdown a:hover{background:var(--soft)}
+.hero{padding:48px 0 64px}
+.hero h1{margin:0 0 10px;font-size:40px;line-height:1.2;letter-spacing:.2px}
+.hero p{margin:0;color:#eaf0ff;max-width:720px}
+.cta-row{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+.cta{display:inline-block;background:#fff;color:var(--brand);border:1px solid #c8d7f1;border-radius:12px;padding:10px 14px;font-weight:700}
+.cta.primary{background:var(--accent);color:#fff;border-color:#0000}
+.hero-illu{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hero-box{background:#ffffff18;border:1px solid #ffffff33;border-radius:12px;padding:12px;color:#eaf0ff}
+.section{margin:26px 0 28px}
+.h2{font-size:22px;font-weight:900;margin:0 0 12px;letter-spacing:.2px}
+.sub{color:var(--muted);max-width:820px;margin:2px 0 14px}
+.grid{display:grid;gap:14px}
+.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:980px){.cols-4{grid-template-columns:repeat(2,1fr)}.cols-3{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:680px){.cols-4,.cols-3{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 6px}
+.meta{color:var(--muted);font-size:13px}
+.badge{display:inline-block;font-size:12px;background:var(--soft);color:var(--brand);border:1px solid var(--line);border-radius:999px;padding:2px 8px;margin-right:6px}
+.kpi{display:flex;gap:12px;flex-wrap:wrap}
+.kpi .chip{background:#111827; color:#fff; border-radius:10px; padding:8px 10px; font-weight:700}
+.kpi .chip small{opacity:.7; font-weight:500; margin-left:6px}
+.callout{background:#0f172a;color:#e5edff;border-radius:16px;padding:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.callout .actions{display:flex;gap:8px}
+.callout a{background:#fff;color:#0f172a;padding:10px 14px;border-radius:10px;font-weight:700}
+.callout a.secondary{background:#111827;color:#fff;border:1px solid #334155}
+footer{background:#0e0d0c;color:#ddd}
+.footer-top{display:grid;gap:18px;grid-template-columns:2fr 1fr 1fr}
+@media (max-width:900px){.footer-top{grid-template-columns:1fr}}
+footer h4{margin:0 0 8px;font-size:14px;color:#fff}
+footer a{color:#d9e6ff}
+.legal{margin-top:12px;border-top:1px solid #2b2a27;padding-top:12px;color:#b1aca6;font-size:12px;display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between}
+ul.link{list-style:none;margin:0;padding:0}
+ul.link li a{display:block;padding:6px 0}
+.fade{opacity:0; transform:translateY(8px); transition:all .6s ease}
+.fade.on{opacity:1; transform:none}
+.card:hover{transform:translateY(-2px); transition:transform .2s ease}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="logo">FCA 咖啡</div>
+      <nav aria-label="主导航">
+        <div class="nav-item">
+          <button class="nav-btn">核心服务</button>
+          <div class="dropdown">
+            <h4>生豆检测</h4>
+            <a href="#">提交样本 / 流程</a>
+            <a href="#">报告示例</a>
+            <a href="#">询价</a>
+            <h4>赋能工具</h4>
+            <a href="#">风味身份卡</a>
+            <a href="#">冲煮反馈工具</a>
+            <a href="#">小程序入口</a>
+            <h4>庄园豆推介</h4>
+            <a href="#">本周精选</a>
+            <a href="#">新品预售</a>
+            <a href="#">批次列表</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <button class="nav-btn">科学与共建</button>
+          <div class="dropdown">
+            <h4>检测模型</h4>
+            <a href="#">原理与方法</a><a href="#">数据优势</a><a href="#">科研进展</a>
+            <h4>团队与伙伴</h4>
+            <a href="#">团队介绍</a><a href="#">实验室伙伴</a><a href="#">品牌合作</a>
+            <h4>研究与培训</h4>
+            <a href="#">科研轨道</a><a href="#">培训课程</a><a href="#">共建模式</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <button class="nav-btn">社区与支持</button>
+          <div class="dropdown">
+            <h4>FAQ</h4><a href="#">报告解读</a><a href="#">工具使用指南</a>
+            <h4>风味社群</h4><a href="#">微信社群</a><a href="#">线下活动</a>
+            <h4>媒体中心</h4><a href="#">媒体报道</a><a href="#">品牌素材</a><a href="#">联系我们</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <div class="hero">
+      <h1 class="fade">用检测与风味数据，让好咖啡被世界看见。</h1>
+      <p class="fade sub">我们致力于让每一颗豆子被理解、被溢价、被尊重。</p>
+      <div class="cta-row fade">
+        <a class="cta primary" href="#">了解我们的系统</a>
+        <a class="cta" href="#">提交样本检测</a>
+      </div>
+      <div class="hero-illu fade">
+        <div class="hero-box">⦿ 产地 → 实验室 → 市场：数据在流动</div>
+        <div class="hero-box">⦿ 一套语言：检测结果直达买家</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="section fade">
+      <div class="h2">我们在解决的问题</div>
+      <p class="sub">全球精品咖啡仍在低效循环：品质高却讲不清价值；劳动密集却收益分散。我们相信——标准与故事之间，不该有断层。</p>
+      <div class="kpi">
+        <div class="chip">90%<small>优质豆没有进入精品通道</small></div>
+        <div class="chip">3x<small>标准化后溢价空间</small></div>
+        <div class="chip">24h<small>出具基础检测报告</small></div>
+      </div>
+    </section>
+
+    <section class="section fade">
+      <div class="h2">我们的路径</div>
+      <p class="sub">我们构建了一套智能风味系统，连接产地、实验室与市场。</p>
+      <div class="grid cols-3">
+        <div class="card">
+          <span class="badge">模型</span>
+          <h3>BeanSeeker 模型</h3>
+          <p class="meta">用 AI 还原风味结构，识别缺陷与潜力。</p>
+        </div>
+        <div class="card">
+          <span class="badge">语言</span>
+          <h3>评分与认证系统</h3>
+          <p class="meta">检测 → 评分 → 报告，转译成买家语言。</p>
+        </div>
+        <div class="card">
+          <span class="badge">平台</span>
+          <h3>赋能平台</h3>
+          <p class="meta">庄园、焙商、买家协同增长的工作台。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section fade">
+      <div class="h2">合作的力量</div>
+      <p class="sub">我们与农户、焙商、协会与研究机构共建风味生态。FCA 的系统，因共建而完整。</p>
+      <div class="grid cols-4">
+        <div class="card"><h3>农户 / 合作社</h3><p class="meta">认证与风味叙事</p></div>
+        <div class="card"><h3>烘焙师</h3><p class="meta">配方验证与风味稳定</p></div>
+        <div class="card"><h3>贸易商 / 买家</h3><p class="meta">质量一致与风控</p></div>
+        <div class="card"><h3>实验室 / 机构</h3><p class="meta">标准化与培训</p></div>
+      </div>
+    </section>
+
+    <section class="section fade">
+      <div class="h2">成果与案例</div>
+      <div class="grid cols-3">
+        <div class="card"><span class="badge">案例</span><h3>七彩琉璃庄园</h3><p class="meta">COE 总统奖验证：检测 × 杯测一致性</p></div>
+        <div class="card"><span class="badge">项目</span><h3>BCT 联盟</h3><p class="meta">区域实验室体系建设与运营</p></div>
+        <div class="card"><span class="badge">研究</span><h3>华大合作</h3><p class="meta">AI 实验室标准化与数据治理</p></div>
+      </div>
+    </section>
+
+    <section class="section fade">
+      <div class="callout">
+        <div>
+          <div class="h2" style="margin:0">每一颗豆子，都值得被理解。</div>
+          <div class="hint">科学让风味更公平。</div>
+        </div>
+        <div class="actions">
+          <a href="#">提交样本</a>
+          <a class="secondary" href="#">加入共建</a>
+          <a class="secondary" href="#">了解 FCA 模型</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div><h4>我们的使命</h4><p>我们通过理化检测与风味建模，帮助庄园主、烘焙师与贸易商提升透明度、减少试错、实现风味价值。</p></div>
+      <div><h4>服务</h4><ul class="link"><li><a href="#">生豆检测</a></li><li><a href="#">赋能工具</a></li><li><a href="#">庄园豆推介</a></li></ul></div>
+      <div><h4>支持</h4><ul class="link"><li><a href="#">FAQ</a></li><li><a href="#">联系我们</a></li><li><a href="#">隐私政策</a></li><li><a href="#">服务条款</a></li></ul></div>
+    </div>
+    <div class="legal">
+      <div>© FCA Coffee</div>
+      <div>社交：<a href="#">LinkedIn</a> · <a href="#">Instagram</a> · <a href="#">YouTube</a></div>
+      <div>（如有认证标志，此处展示）</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target);} });
+},{threshold:.15});
+document.querySelectorAll('.fade').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
